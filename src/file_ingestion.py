@@ -1,6 +1,9 @@
+import shutil
 
 import pandas as pd
 from pathlib import Path
+import shutil
+input_csv_files: list[Path] = []
 
 # This function is expecting all inbound files will be followed CSV format
 def read_files(input_file_path: Path) -> tuple[pd.DataFrame, list[Path]]:
@@ -20,3 +23,14 @@ def read_files(input_file_path: Path) -> tuple[pd.DataFrame, list[Path]]:
 
     combined_df = pd.concat(dataframes, ignore_index=True)
     return combined_df, input_csv_files
+
+def archive_files(file_paths: list[Path], archive_dir: Path) -> bool:
+    if not file_paths or not archive_dir:
+        return False
+
+    archive_dir.mkdir(parents=True, exist_ok=True)
+
+    for file_path in file_paths:
+        destination_path = archive_dir / file_path.name
+        shutil.move(file_path, destination_path)
+        return True
