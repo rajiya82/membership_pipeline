@@ -3,15 +3,20 @@ import shutil
 import pandas as pd
 from pathlib import Path
 import shutil
+from src.logger import get_logger
+
 input_csv_files: list[Path] = []
+
+logger = get_logger(__name__)
 
 # This function is expecting all inbound files will be followed CSV format
 def read_files(input_file_path: Path) -> tuple[pd.DataFrame, list[Path]]:
 
     input_file_path.mkdir( parents=True, exist_ok=True )
-    input_csv_files = sorted(input_file_path.glob('*.csv'))
+    input_csv_files = sorted(input_file_path.glob('*.csv')) # based on the sample data files given, assuming that only CSV file will be available in the source folder
 
     if not input_csv_files:
+        logger.info("No valid CSV fies found")
         return pd.dataframe(), []
 
     dataframes = []
