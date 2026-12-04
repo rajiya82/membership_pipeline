@@ -16,4 +16,8 @@ ARCHIVE_DIR = Path(os.getenv("ARCHIVE_DIR", BASE_DIR/"archive"))
 AGE_REF_DATE = datetime(2022,1,1)
 MIN_AGE = 18
 LEN_MOBILE_NUM = 8
-VALID_EMAIL_DOMAINS = ("@emailprovider.com", "@emailprovider.net")
+VALID_EMAIL_DOMAINS = (".com", ".net")
+
+# possible prefixes add suffixes
+NAME_PREFIXES = {"mr", "mrs", "ms", "miss", "dr", "prof"}
+NAME_SUFFIXES = {"jr", "sr", "ii", "iii", "iv", "md", "dds", "phd", "dvm"}

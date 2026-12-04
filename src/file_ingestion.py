@@ -17,7 +17,7 @@ def read_files(input_file_path: Path) -> tuple[pd.DataFrame, list[Path]]:
 
     if not input_csv_files:
         logger.info("No valid CSV fies found")
-        return pd.dataframe(), []
+        return pd.DataFrame(), []
 
     dataframes = []
 
