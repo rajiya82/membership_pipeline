@@ -10,7 +10,7 @@ logger = get_logger(__name__)
 def sanitize_csv(df: pd.DataFrame) -> pd.DataFrame:
     df = df.copy()
 
-    for col in df.dtypes(include="object").columns:
+    for col in df.select_dtypes(include=["object"]).columns:
         df[col] = df[col].apply(lambda val: f'{val}' if isinstance(val, str) and val.startswith(DANGEROUS_PREFIX) else val)
 
     return df

@@ -4,6 +4,7 @@ import pandas as pd
 from pathlib import Path
 import shutil
 from src.logger import get_logger
+from datetime import datetime
 
 input_csv_files: list[Path] = []
 
@@ -33,9 +34,12 @@ def archive_files(file_paths: list[Path], archive_dir: Path) -> bool:
     if not file_paths or not archive_dir:
         return False
 
+    timestamp = datetime.now().strftime("%Y%m%d-%H%M%S")
     archive_dir.mkdir(parents=True, exist_ok=True)
 
     for file_path in file_paths:
-        destination_path = archive_dir / file_path.name
+
+        new_file_name = f"{file_path.stem}_{timestamp}_{file_path.suffix}"
+        destination_path = archive_dir / new_file_name
         shutil.move(file_path, destination_path)
         return True

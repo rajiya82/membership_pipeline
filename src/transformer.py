@@ -12,10 +12,10 @@ def split_name(full_name: str) -> tuple[str, str]:
     tokens = [re.sub(r"\.", "", part) for part in str(full_name).strip().split()]
     # print(tokens)
 
-    while tokens and tokens[0] in NAME_PREFIXES:
+    while tokens and tokens[0].lower() in NAME_PREFIXES:
         tokens.pop(0)
 
-    while tokens and tokens[-1] in NAME_SUFFIXES:
+    while tokens and tokens[-1].lower() in NAME_SUFFIXES:
         tokens.pop(-1)
 
     if not tokens:

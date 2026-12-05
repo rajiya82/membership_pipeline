@@ -51,27 +51,27 @@ def validate_and_split(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
     valid_mobile = df["mobile_no"].apply(is_valid_mobile)
     valid_email = df["email"].apply(is_valid_email)
 
-    is_succesful = df["above_18"] & valid_mobile & valid_email
+    is_successful = df["above_18"] & valid_mobile & valid_email
 
-    succesful_df = df[is_succesful].copy()
-    unsuccesful_df = df[~is_succesful].copy()
+    successful_df = df[is_successful].copy()
+    unsuccessful_df = df[~is_successful].copy()
 
-    col_list = succesful_df.columns.tolist()
+    col_list = successful_df.columns.tolist()
 
-    succesful_df["membership_id"] = succesful_df.apply(lambda row: generate_membership_id(row["last_name"], row["birthday"]), axis=1)
+    successful_df["membership_id"] = successful_df.apply(lambda row: generate_membership_id(row["last_name"], row["birthday"]), axis=1)
 
     output_columns = [
+        "first_name",
         "last_name",
         "birthday",
-        "first_name",
         "email",
-        "above_18",
         "mobile_no"
+        "above_18",
     ]
 
-    succesful_df = succesful_df[output_columns + ["membership_id"]]
-    unssuccesful_df = unsuccesful_df[output_columns]
+    successful_df = successful_df[output_columns + ["membership_id"]]
+    unsuccessful_df = unsuccessful_df[output_columns]
 
-    return succesful_df, unssuccesful_df
+    return successful_df, unsuccessful_df
 
 

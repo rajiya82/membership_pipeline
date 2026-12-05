@@ -1,12 +1,14 @@
-
+'''
 from src.file_ingestion import read_files, archive_files
 import config.settings as settings
 from src.transformer import apply_transformation
 from src.validators import validate_and_split
+from src.writer import write_output
 
 def main():
 
     inbound_file_path = settings.INPUT_DIR
+    outbound_file_path = settings.OUTPUT_DIR
     files = read_files(inbound_file_path)[1]
     df = read_files(inbound_file_path)[0]
 
@@ -23,7 +25,12 @@ def main():
     print(successful_df.head())
     print(unsuccessful_df.head())
 
+    write_output(successful_df, unsuccessful_df, outbound_file_path)
+
+
 if __name__ == "__main__":
-    main()
+    dag.test()
+
+'''
 
 
