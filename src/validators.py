@@ -65,7 +65,7 @@ def validate_and_split(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
         "last_name",
         "birthday",
         "email",
-        "mobile_no"
+        "mobile_no",
         "above_18",
     ]
 
