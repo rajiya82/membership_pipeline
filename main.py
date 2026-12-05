@@ -9,28 +9,30 @@ def main():
 
     inbound_file_path = settings.INPUT_DIR
     outbound_file_path = settings.OUTPUT_DIR
-    files = read_files(inbound_file_path)[1]
-    df = read_files(inbound_file_path)[0]
+    df, files = read_files(inbound_file_path)
+    #df = read_files(inbound_file_path)[0]
 
     archive_path = settings.ARCHIVE_DIR
 
-    #if files != []:
-        #archived = archive_files(files, archive_path)
+    if files != []:
+        archived = archive_files(files, archive_path)
 
-    transformed_df = apply_transformation(df)
-    print (transformed_df.head())
+        transformed_df = apply_transformation(df)
+        print (transformed_df.head())
 
-    successful_df, unsuccessful_df = validate_and_split(transformed_df)
+        successful_df, unsuccessful_df = validate_and_split(transformed_df)
 
-    print(successful_df.head())
-    print(unsuccessful_df.head())
+        print(successful_df.head())
+        print(unsuccessful_df.head())
 
-    write_output(successful_df, unsuccessful_df, outbound_file_path)
+        write_output(successful_df, unsuccessful_df, outbound_file_path)
 
 
 if __name__ == "__main__":
     # dag.test()
     main()
+
+
 
 
 

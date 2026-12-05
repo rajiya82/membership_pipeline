@@ -1,9 +1,6 @@
 from datetime import datetime, timedelta
-from pathlib import Path
-import pandas as pd
 from airflow import DAG
 from airflow.providers.standard.operators.python import PythonOperator
-
 from config.settings import ARCHIVE_DIR, INPUT_DIR, OUTPUT_DIR
 from src.file_ingestion import archive_files, read_files
 from src.logger import get_logger
@@ -21,16 +18,20 @@ default_args = {
     "retry_delay": timedelta(minutes=5),
 }
 
-
 def run_membership_etl(**context) -> None:
-    """Execute the end-to-end hourly membership batch pipeline."""
-    # Use Airflow's logical execution timestamp for deterministic output filenames
+    """Execute the end-to-end hourly membership batch pipeline.
+
+    Args:
+        **context: Airflow task execution context.
+
+    Returns:
+        None
+    """
+
     exec_ts = context["ts_nodash"]
 
     # 1. Extract
     raw_df, ingested_files = read_files(INPUT_DIR)
-
-    logger.info(f' TEST : {INPUT_DIR}')
 
     if raw_df.empty:
         logger.info("No records to process this hour. Exiting cleanly.")

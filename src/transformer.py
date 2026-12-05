@@ -1,16 +1,23 @@
 import hashlib
-
 import pandas as pd
 from config.settings import NAME_PREFIXES, NAME_SUFFIXES
 import re
 
 def split_name(full_name: str) -> tuple[str, str]:
+    """Split a full name into first and last names.
+
+    Args:
+        full_name (str): Full name, optionally containing a title or suffix.
+
+    Returns:
+        tuple[str, str]: First name and last name.
+    """
 
     if pd.isna(full_name) or not str(full_name).strip():
         return "", ""
 
+    # List comprehension to remove terminate character and split name parts
     tokens = [re.sub(r"\.", "", part) for part in str(full_name).strip().split()]
-    # print(tokens)
 
     while tokens and tokens[0].lower() in NAME_PREFIXES:
         tokens.pop(0)
@@ -24,11 +31,20 @@ def split_name(full_name: str) -> tuple[str, str]:
         return tokens[0], ""
 
     first_name = tokens[0]
-    last_name = " ".join(tokens[1:])
+    last_name = " ".join(tokens[1:]) # after take first name, remaining part of the name consider as last name
 
     return first_name, last_name
 
-def parse_dob(dob:str) -> pd.datetime:
+
+def parse_dob(dob: str) -> pd.Timestamp:
+    """Parse a date of birth using supported formats.
+
+    Args:
+        dob (str): Date string to parse.
+
+    Returns:
+        pd.Timestamp: Parsed timestamp or pandas NaT when invalid.
+    """
 
     if pd.isna(dob) or not str(dob).strip():
         return pd.NaT
@@ -43,7 +59,16 @@ def parse_dob(dob:str) -> pd.datetime:
 
     return pd.to_datetime(val, errors="coerce")
 
-def generate_membership_id(last_name: str, dob: str) ->str:
+def generate_membership_id(last_name: str, dob: str) -> str:
+    """Generate a membership identifier.
+
+    Args:
+        last_name (str): Applicant surname.
+        dob (str): Birthday in YYYYMMDD format.
+
+    Returns:
+        str: Generated membership ID or an empty string.
+    """
     if not last_name or not dob:
         return ""
 
@@ -52,9 +77,15 @@ def generate_membership_id(last_name: str, dob: str) ->str:
     return f"{clean_last_name}_{dob_hash}"
 
 def apply_transformation(df: pd.DataFrame) -> pd.DataFrame:
-    df = df.copy()
+    """Add parsed name and birthday fields to the input records.
 
-    column_list = df.columns.tolist()
+    Args:
+        df (pd.DataFrame): Raw combined application records.
+
+    Returns:
+        pd.DataFrame: Transformed DataFrame copy.
+    """
+    df = df.copy()
 
     name_splits = df['name'].apply(split_name)
     df["first_name"] = name_splits.apply(lambda x: x[0])

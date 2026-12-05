@@ -1,7 +1,16 @@
 import logging
 import sys
 
-def get_logger(name: str= "membership_pipeline") -> logging.Logger:
+# Logger function that will use in the project to log events INFO
+def get_logger(name: str = "membership_pipeline") -> logging.Logger:
+    """Create or retrieve a named INFO-level stdout logger.
+
+    Args:
+        name (str): Logger name.
+
+    Returns:
+        logging.Logger: Configured logger instance.
+    """
     logger = logging.getLogger(name)
 
     if not logger.handlers:
