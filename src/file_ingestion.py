@@ -17,7 +17,7 @@ def read_files(input_file_path: Path) -> tuple[pd.DataFrame, list[Path]]:
     input_csv_files = sorted(input_file_path.glob('*.csv')) # based on the sample data files given, assuming that only CSV file will be available in the source folder
 
     if not input_csv_files:
-        logger.info("No valid CSV fies found")
+        logger.info("No valid CSV files found")
         return pd.DataFrame(), []
 
     dataframes = []

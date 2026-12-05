@@ -29,6 +29,9 @@ def run_membership_etl(**context) -> None:
 
     # 1. Extract
     raw_df, ingested_files = read_files(INPUT_DIR)
+
+    logger.info(f' TEST : {INPUT_DIR}')
+
     if raw_df.empty:
         logger.info("No records to process this hour. Exiting cleanly.")
         return
