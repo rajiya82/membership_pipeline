@@ -18,7 +18,7 @@ MIN_AGE = 18
 LEN_MOBILE_NUM = 8
 VALID_EMAIL_DOMAINS = (".com", ".net")
 
-# possible prefixes add suffixes
+# possible prefixes add suffixes. Can be extended based on the requirements
 NAME_PREFIXES = {"mr", "mrs", "ms", "miss", "dr", "prof"}
 NAME_SUFFIXES = {"jr", "sr", "ii", "iii", "iv", "md", "dds", "phd", "dvm"}
 

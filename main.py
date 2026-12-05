@@ -1,4 +1,4 @@
-
+'''
 from src.file_ingestion import read_files, archive_files
 import config.settings as settings
 from src.transformer import apply_transformation
@@ -31,6 +31,7 @@ def main():
 if __name__ == "__main__":
     # dag.test()
     main()
+'''
 
 
 
