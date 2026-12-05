@@ -21,3 +21,6 @@ VALID_EMAIL_DOMAINS = (".com", ".net")
 # possible prefixes add suffixes
 NAME_PREFIXES = {"mr", "mrs", "ms", "miss", "dr", "prof"}
 NAME_SUFFIXES = {"jr", "sr", "ii", "iii", "iv", "md", "dds", "phd", "dvm"}
+
+#sanitizer
+DANGEROUS_PREFIX = {"=", "+", "-", "@"}
